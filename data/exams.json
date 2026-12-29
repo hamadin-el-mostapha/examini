@@ -1,0 +1,677 @@
+{
+  "exams": [
+    {
+      "hasCorrection": true,
+      "id": "ofppt-dd-web-eff-2025-v1",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "يونيو",
+      "sourceName": "Wadifa Info",
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14160/examen-de-fin-de-formation-ofppt-technicien-specialise-en-developpement-digital-option-web",
+      "specialty": "Développement Digital — Web Full Stack",
+      "title": "EFF Développement Digital — Web Full Stack",
+      "type": "eff",
+      "variant": "V1",
+      "year": 2025,
+      "module": "",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "hasCorrection": false,
+      "id": "ofppt-dd-web-eff-2024-v1",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "يونيو",
+      "sourceName": "Wadifa Info",
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14613/examen-de-fin-de-formation-ofppt-technicien-specialise-en-developpement-digital-option-web",
+      "specialty": "Développement Digital — Web Full Stack",
+      "title": "EFF Développement Digital — Web Full Stack",
+      "type": "eff",
+      "variant": "V1",
+      "year": 2024,
+      "module": "",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "hasCorrection": true,
+      "id": "ofppt-dd-mobile-eff-2025-v1",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "يونيو",
+      "sourceName": "OFPPT.info",
+      "sourceUrl": "https://ofppt.info/download/eff-ddoam-v1-corrige/?tmstv=1796389305",
+      "specialty": "Développement Digital — Applications Mobiles",
+      "title": "EFF Développement Digital — Applications Mobiles",
+      "type": "eff",
+      "variant": "V1",
+      "year": 2025,
+      "module": "",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "hasCorrection": false,
+      "id": "ofppt-gestion-commerce-eff-2026-v1",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "يناير",
+      "sourceName": "Wadifa Info",
+      "sourceUrl": "https://www.wadifa-info.com/نموذج-مباراة/14694/نموذج-امتحان-نهاية-التكوين-مكتب-التكوين-المهني-وإنعاش-الشغل-OFPPT-تقني-متخصص-في",
+      "specialty": "Gestion — Commerce et Marketing",
+      "title": "EFF Gestion — Commerce et Marketing",
+      "type": "eff",
+      "variant": "V1",
+      "year": 2026,
+      "module": "",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Gestion des Entreprises"
+    },
+    {
+      "hasCorrection": true,
+      "id": "ofppt-gestion-compta-eff-2026-v2",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "يناير",
+      "sourceName": "Wadifa Info",
+      "sourceUrl": "https://www.wadifa-info.com/نموذج-مباراة/14450/نموذج-امتحان-نهاية-التكوين-مكتب-التكوين-المهني-وإنعاش-الشغل-OFPPT-تقني-متخصص-في",
+      "specialty": "Gestion — Comptabilité et Finance",
+      "title": "EFF Gestion — Comptabilité et Finance",
+      "type": "eff",
+      "variant": "V2",
+      "year": 2026,
+      "module": "",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Gestion des Entreprises"
+    },
+    {
+      "hasCorrection": false,
+      "id": "ofppt-ge-ear-eff-2026-v2",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "يونيو",
+      "sourceName": "Wadifa Info",
+      "sourceUrl": "https://www.wadifa-info.com/نموذج-مباراة/10482/نموذج-امتحان-نهاية-التكوين-مكتب-التكوين-المهني-وإنعاش-الشغل-OFPPT-تقني-متخصص-في",
+      "specialty": "Génie Électrique — Électronique, Automatisme et Robotique",
+      "title": "EFF Génie Électrique — Électronique, Automatisme et Robotique",
+      "type": "eff",
+      "variant": "V2",
+      "year": 2026,
+      "module": "",
+      "level": 2
+    },
+    {
+      "hasCorrection": false,
+      "id": "ofppt-ge-esa-eff-2026-v1",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "يونيو",
+      "sourceName": "Wadifa Info",
+      "sourceUrl": "https://www.wadifa-info.com/نموذج-مباراة/10488/نموذج-امتحان-نهاية-التكوين-مكتب-التكوين-المهني-وإنعاش-الشغل-OFPPT-تقني-متخصص-في",
+      "specialty": "Génie Électrique — Électromécanique des Systèmes Automatisés",
+      "title": "EFF Génie Électrique — Électromécanique des Systèmes Automatisés",
+      "type": "eff",
+      "variant": "V1",
+      "year": 2026,
+      "module": "",
+      "level": 2
+    },
+    {
+      "hasCorrection": false,
+      "id": "ofppt-reseaux-eff-v21",
+      "institution": "OFPPT / ISTA",
+      "region": "بني ملال-خنيفرة",
+      "session": "",
+      "sourceName": "Wadifa Info",
+      "sourceUrl": "https://www.wadifa-info.com/نموذج-مباراة/10364/نموذج-امتحان-نهاية-التكوين-مكتب-التكوين-المهني-وإنعاش-الشغل-OFPPT-تقني-متخصص-في",
+      "specialty": "Techniques des Réseaux Informatiques",
+      "title": "EFF Techniques des Réseaux Informatiques",
+      "type": "eff",
+      "variant": "V21",
+      "year": null,
+      "module": "",
+      "level": 2
+    },
+    {
+      "id": "ofppt-dd-efm-m104-2022-2023-v1",
+      "title": "EFM Développement Digital — M104 Développer des sites Web statiques",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital",
+      "year": 2023,
+      "session": "2022/2023",
+      "variant": "V1",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14079/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-developpement-digital-anne",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M104",
+      "level": 1,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "ofppt-dd-web-eff-2025-v2",
+      "title": "EFF Développement Digital — Web Full Stack",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2025,
+      "session": "يونيو",
+      "variant": "V2",
+      "type": "eff",
+      "hasCorrection": true,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14167/examen-de-fin-de-formation-ofppt-technicien-specialise-en-developpement-digital-option-web",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "ofppt-infra-controle-m101-1",
+      "title": "Contrôle Infrastructure Digitale — M101 Métier et Formation",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Infrastructure Digitale",
+      "year": null,
+      "session": "",
+      "variant": "Contrôle n°1",
+      "type": "controle",
+      "hasCorrection": false,
+      "sourceUrl": "https://fr.scribd.com/document/837458142/Controle-1",
+      "sourceName": "Scribd",
+      "region": "بني ملال-خنيفرة",
+      "module": "M101",
+      "level": 1,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Infrastructure Digitale"
+    },
+    {
+      "id": "efm-m105-2025-v1",
+      "title": "EFM Développement Digital — M105 Programmation JavaScript",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital",
+      "year": 2025,
+      "session": "2024/2025",
+      "variant": "V1",
+      "type": "efm",
+      "hasCorrection": false,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14595/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-developpement-digital-anne",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M105",
+      "level": 1,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m105-2025-v2",
+      "title": "EFM Développement Digital — M105 Programmation JavaScript",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital",
+      "year": 2025,
+      "session": "2024/2025",
+      "variant": "V2",
+      "type": "efm",
+      "hasCorrection": false,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14188/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-developpement-digital-anne",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M105",
+      "level": 1,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m105-2023",
+      "title": "EFM Développement Digital — M105 Programmation JavaScript",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital",
+      "year": 2023,
+      "session": "2022/2023",
+      "variant": "",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14548/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-developpement-digital-anne",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M105",
+      "level": 1,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m107-2022",
+      "title": "EFM Développement Digital — M107 Sites Web Dynamiques",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital",
+      "year": 2022,
+      "session": "2021/2022",
+      "variant": "",
+      "type": "efm",
+      "hasCorrection": false,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14723/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-developpement-digital-anne",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M107",
+      "level": 1,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m202-2026-v1",
+      "title": "EFM Développement Digital — M202 Approche agile",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2026,
+      "session": "2025/2026",
+      "variant": "V1",
+      "type": "efm",
+      "hasCorrection": false,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14739/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-developpement-digital-opti",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M202",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m204-2023-fes",
+      "title": "EFM Développement Digital — M204 Développer en front-end (Fès-Meknès)",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2023,
+      "session": "2023",
+      "variant": "V2",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "http://medlearning.ma/parcours/2eme-annee/full-stack/ressources/m204-efm-06-m204-developper-en-front-end-liste-des-stagiaires-react-router-et-redux-toolkit-fes-meknes-v2-2023",
+      "sourceName": "Med Learning",
+      "region": "بني ملال-خنيفرة",
+      "module": "M204",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m204-2023-marrakech",
+      "title": "EFM Développement Digital — M204 Développer en front-end (Marrakech-Safi)",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2023,
+      "session": "2023",
+      "variant": "V2",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "http://medlearning.ma/parcours/2eme-annee/full-stack/ressources/m204-efm-07-m204-developpement-front-end-formulaire-compteur-en-classe-et-panier-marrakech-safi-v2-2023",
+      "sourceName": "Med Learning",
+      "region": "بني ملال-خنيفرة",
+      "module": "M204",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m205-2024-sud",
+      "title": "EFM Développement Digital — M205 Développement back-end (Régionale Sud)",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2024,
+      "session": "2024",
+      "variant": "V2",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "http://medlearning.ma/parcours/2eme-annee/full-stack/ressources/m205-efm-04-m205-developpement-back-end-gestion-des-taches-crud-et-pagination-regionale-sud-2024-v2",
+      "sourceName": "Med Learning",
+      "region": "بني ملال-خنيفرة",
+      "module": "M205",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m205-2025-souss",
+      "title": "EFM Développement Digital — M205 Développement back-end (Souss-Massa)",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2025,
+      "session": "2025",
+      "variant": "V2",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "http://medlearning.ma/parcours/2eme-annee/full-stack/ressources/m205-efm-07-m205-developpement-back-end-middleware-checkage-breeze-et-crud-des-services-souss-massa-2025-v2",
+      "sourceName": "Med Learning",
+      "region": "بني ملال-خنيفرة",
+      "module": "M205",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "efm-m302-2027",
+      "title": "EFM Gestion — M302 Audit comptable et financier",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Gestion — Comptabilité et Finance",
+      "year": 2027,
+      "session": "2026/2027",
+      "variant": "",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/14728/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-gestion-des-entreprises-op",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M302",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Gestion des Entreprises"
+    },
+    {
+      "id": "efm-m302-2025-v1",
+      "title": "EFM Gestion — M302 Audit comptable et financier",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Gestion — Comptabilité et Finance",
+      "year": 2025,
+      "session": "2024/2025",
+      "variant": "V1",
+      "type": "efm",
+      "hasCorrection": true,
+      "sourceUrl": "https://www.wadifa-info.com/fr/modele-concours/13871/examen-de-fin-de-module-regional-ofppt-technicien-specialise-en-gestion-des-entreprises-op",
+      "sourceName": "Wadifa Info",
+      "region": "بني ملال-خنيفرة",
+      "module": "M302",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Gestion des Entreprises"
+    },
+    {
+      "id": "controle-m203-2026",
+      "title": "Contrôle Développement Digital — M203 Gérer les données MySQL",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2026,
+      "session": "2026",
+      "variant": "Contrôle n°1",
+      "type": "controle",
+      "hasCorrection": true,
+      "sourceUrl": "https://medlearning.ma/parcours/2eme-annee/full-stack/ressources/m203-controle-n-1-gerer-les-donnees-mysql-gestion-de-stock-des-articles-gestarticle-procedure-et-triggers-2026",
+      "sourceName": "Med Learning",
+      "region": "بني ملال-خنيفرة",
+      "module": "M203",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "controle-egtsa206-2023",
+      "title": "Contrôle Développement Digital — EGTSA206 Culture numérique",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Applications Mobiles",
+      "year": 2023,
+      "session": "2022/2023",
+      "variant": "Contrôle n°1",
+      "type": "controle",
+      "hasCorrection": false,
+      "sourceUrl": "http://fr.scribd.com/document/817342726/EGTSA206-Controle-1",
+      "sourceName": "Scribd",
+      "region": "بني ملال-خنيفرة",
+      "module": "EGTSA206",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "controle-m202-2023",
+      "title": "Contrôle Développement Digital — M202 Approche agile",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital — Web Full Stack",
+      "year": 2023,
+      "session": "2022/2023",
+      "variant": "Contrôle n°2",
+      "type": "controle",
+      "hasCorrection": false,
+      "sourceUrl": "https://fr.scribd.com/document/779451548/Controle-2-Devowfs206-v1",
+      "sourceName": "Scribd",
+      "region": "بني ملال-خنيفرة",
+      "module": "M202",
+      "level": 2,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    },
+    {
+      "id": "controle-m103-2024",
+      "title": "Contrôle Développement Digital — M103 Programmation orientée objet",
+      "institution": "OFPPT / ISTA",
+      "specialty": "Développement Digital",
+      "year": 2024,
+      "session": "2023/2024",
+      "variant": "Contrôle n°1",
+      "type": "controle",
+      "hasCorrection": false,
+      "sourceUrl": "https://fr.scribd.com/document/746579894/CC1-M103-POO-DEV101",
+      "sourceName": "Scribd",
+      "region": "بني ملال-خنيفرة",
+      "module": "M103",
+      "level": 1,
+      "institutions": [
+        "OFPPT / ISTA",
+        "CMC"
+      ],
+      "cmcSpecialty": "Développement Digital"
+    }
+  ],
+  "institutions": [
+    {
+      "desc": "فروض وEFM وEFF حسب التخصص",
+      "id": "ofppt",
+      "name": "OFPPT / ISTA"
+    },
+    {
+      "desc": "مدينة المهن والكفاءات بني ملال",
+      "id": "cmc",
+      "name": "CMC"
+    },
+    {
+      "desc": "امتحانات الكليات حسب الشعبة والسنة",
+      "id": "universite",
+      "name": "الجامعة / الكليات"
+    },
+    {
+      "desc": "المدرسة الوطنية للعلوم التطبيقية",
+      "id": "ensa",
+      "name": "ENSA"
+    }
+  ],
+  "region": "بني ملال-خنيفرة",
+  "specialties": [
+    "Développement Digital",
+    "Développement Digital — Web Full Stack",
+    "Développement Digital — Applications Mobiles",
+    "Techniques des Réseaux Informatiques",
+    "Gestion — Commerce et Marketing",
+    "Gestion — Comptabilité et Finance",
+    "Génie Électrique — Électronique, Automatisme et Robotique",
+    "Génie Électrique — Électromécanique des Systèmes Automatisés",
+    "Infrastructure Digitale",
+    "Bâtiment et Travaux Publics",
+    "Mécanique / Fabrication",
+    "Hôtellerie et Tourisme",
+    "Santé et Action Sociale",
+    "Agriculture et Agroalimentaire",
+    "Textile et Habillement"
+  ],
+  "cmcSpecialties": [
+    {
+      "name": "Agriculture de Précision",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Développement Digital",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Infrastructure Digitale",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Diagnostic et Électronique Embarquée Automobile",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Exploitation",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Génie Civil",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Géomètre Topographe",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Gestion des Entreprises",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Infographie prépresse",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Management Agricole",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Management Touristique",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "QHSE",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Techniques Agricoles",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Transformation plantes aromatiques et médicinales",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Développement d'Applications Python",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Développement d'Applications Web et Mobiles",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Gestion de projet BTP",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Gestion des petits commerces",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Testeur de solutions digitales",
+      "level": "Technicien Spécialisé"
+    },
+    {
+      "name": "Arts culinaires",
+      "level": "Technicien"
+    },
+    {
+      "name": "Assistant Administratif",
+      "level": "Technicien"
+    },
+    {
+      "name": "Bâtiment",
+      "level": "Technicien"
+    },
+    {
+      "name": "Web Marketer",
+      "level": "Technicien"
+    },
+    {
+      "name": "Community Manager",
+      "level": "Technicien"
+    },
+    {
+      "name": "Agent magasinier",
+      "level": "Technicien"
+    }
+  ]
+}
