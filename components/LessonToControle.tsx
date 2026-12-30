@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useLang } from "./i18n";
 
 type Question = { question: string; type: string; points: number; correction: string };
 type Result = { keyPoints: string[]; questions: Question[] };
@@ -8,6 +9,7 @@ type Result = { keyPoints: string[]; questions: Question[] };
 const MAX_CHARS = 20000;
 
 export default function LessonToControle({ specialties }: { specialties: string[] }) {
+  const { t } = useLang();
   const [lesson, setLesson] = useState("");
   const [specialty, setSpecialty] = useState("");
   const [moduleName, setModuleName] = useState("");
@@ -26,7 +28,7 @@ export default function LessonToControle({ specialties }: { specialties: string[
     ev.target.value = "";
     if (!file) return;
     if (!/\.(txt|md)$/i.test(file.name)) {
-      setError("الملف خاصو يكون .txt أو .md. إلا كان PDF، نسخ النص ديالو ولصقو في الخانة.");
+      setError(t.aiFileError);
       return;
     }
     const text = await file.text();
@@ -61,7 +63,7 @@ export default function LessonToControle({ specialties }: { specialties: string[
         raw?: string;
       };
       if (!res.ok) {
-        setError(data.error || "وقع مشكل. عاود المحاولة.");
+        setError(data.error || t.aiGenericError);
         return;
       }
       if (data.raw) {
@@ -70,7 +72,7 @@ export default function LessonToControle({ specialties }: { specialties: string[
       }
       setResult({ keyPoints: data.keyPoints ?? [], questions: data.questions ?? [] });
     } catch {
-      setError("ما قدرناش نتواصلو مع السيرفر. تأكد من الاتصال وعاود المحاولة.");
+      setError(t.aiNetworkError);
     } finally {
       setLoading(false);
     }
@@ -80,18 +82,18 @@ export default function LessonToControle({ specialties }: { specialties: string[
     if (raw) return raw;
     if (!result) return "";
     const lines: string[] = [];
-    lines.push("Contrôle — فرض تجريبي من الدرس");
-    if (specialty) lines.push(`الشعبة: ${specialty}`);
-    if (moduleName) lines.push(`الوحدة: ${moduleName}`);
-    lines.push(`الصعوبة: ${difficulty} — المجموع: /20`, "");
+    lines.push(t.txtTitle);
+    if (specialty) lines.push(t.txtSpecialty(specialty));
+    if (moduleName) lines.push(t.txtModule(moduleName));
+    lines.push(t.txtDifficulty(difficulty === "سهل" ? t.easy : difficulty === "صعب" ? t.hard : t.medium), "");
     if (result.keyPoints.length) {
-      lines.push("النقاط المهمة:", ...result.keyPoints.map((p) => `- ${p}`), "");
+      lines.push(t.txtKeyPoints, ...result.keyPoints.map((p) => `- ${p}`), "");
     }
-    lines.push("الأسئلة:");
+    lines.push(t.txtQuestions);
     result.questions.forEach((q, i) => {
       lines.push(`${i + 1}. (${q.points} pts) ${q.question}`);
     });
-    lines.push("", "التصحيح:");
+    lines.push("", t.txtCorrection);
     result.questions.forEach((q, i) => {
       lines.push(`${i + 1}. ${q.correction}`);
     });
@@ -103,7 +105,7 @@ export default function LessonToControle({ specialties }: { specialties: string[
       await navigator.clipboard.writeText(asText());
       setCopied(true);
     } catch {
-      setError("النسخ ما خدمش في هاد المتصفح. حمّل الملف بدل ذلك.");
+      setError(t.aiCopyError);
     }
   }
 
@@ -121,52 +123,49 @@ export default function LessonToControle({ specialties }: { specialties: string[
 
   return (
     <section className="block" id="lesson-controle">
-      <h2 className="title">حوّل الدرس إلى Contrôle</h2>
-      <p className="sub">
-        لصق الدرس أو ارفع ملف .txt/.md، والذكاء الاصطناعي غادي ياخد غير النقاط المهمة
-        والمتوقع تتحط في الفرض، ويصايب ليك Contrôle بالتنقيط على 20 مع التصحيح.
-      </p>
+      <h2 className="title">{t.aiTitle}</h2>
+      <p className="sub">{t.aiSub}</p>
 
       <form className="suggest ai-form" onSubmit={generate}>
         {error && <div className="ai-error" role="alert">{error}</div>}
 
         <div className="selects" style={{ gridTemplateColumns: "1fr 1fr" }}>
-          <label>الشعبة / التخصص
+          <label>{t.aiSpecialty}
             <input
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              placeholder="مثال: Développement Digital"
+              placeholder={t.aiSpecialtyPlaceholder}
               list="specialties-list"
             />
             <datalist id="specialties-list">
               {specialties.map((s) => <option key={s} value={s} />)}
             </datalist>
           </label>
-          <label>الوحدة / Module
+          <label>{t.module}
             <input
               value={moduleName}
               onChange={(e) => setModuleName(e.target.value)}
-              placeholder="مثال: M104 — Développer des sites Web statiques"
+              placeholder={t.aiModulePlaceholder}
             />
           </label>
         </div>
 
         <div className="selects" style={{ gridTemplateColumns: "1fr 1fr" }}>
-          <label>الصعوبة
+          <label>{t.difficulty}
             <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
-              <option>سهل</option>
-              <option>متوسط</option>
-              <option>صعب</option>
+              <option value="سهل">{t.easy}</option>
+              <option value="متوسط">{t.medium}</option>
+              <option value="صعب">{t.hard}</option>
             </select>
           </label>
-          <label>عدد الأسئلة
+          <label>{t.questionCount}
             <select value={count} onChange={(e) => setCount(Number(e.target.value))}>
               {[5, 8, 10, 15, 20].map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </label>
         </div>
 
-        <label>الدرس
+        <label>{t.lesson}
           <textarea
             required
             dir="auto"
@@ -174,12 +173,12 @@ export default function LessonToControle({ specialties }: { specialties: string[
             maxLength={MAX_CHARS}
             value={lesson}
             onChange={(e) => setLesson(e.target.value)}
-            placeholder="لصق نص الدرس هنا…"
+            placeholder={t.lessonPlaceholder}
           />
         </label>
         <div className="ai-row">
           <button type="button" className="btn ghost" onClick={() => fileRef.current?.click()}>
-            ارفع ملف .txt / .md
+            {t.uploadFile}
           </button>
           <input
             ref={fileRef}
@@ -188,11 +187,11 @@ export default function LessonToControle({ specialties }: { specialties: string[
             hidden
             onChange={onFile}
           />
-          <span className="src">{lesson.length} / {MAX_CHARS} حرف</span>
+          <span className="src">{lesson.length} / {MAX_CHARS} {t.chars}</span>
         </div>
 
         <button className="btn" type="submit" disabled={loading} style={{ justifySelf: "start" }}>
-          {loading ? "كيتصايب الـ Contrôle…" : "صايب الـ Contrôle"}
+          {loading ? t.generating : t.generate}
         </button>
       </form>
 
@@ -200,14 +199,14 @@ export default function LessonToControle({ specialties }: { specialties: string[
         <div className="ai-result">
           <div className="ai-row" style={{ justifyContent: "space-between" }}>
             <b className="ai-result-title">
-              Contrôle تجريبي{result ? ` — المجموع ${totalPoints}/20` : ""}
+              {t.aiResultTitle}{result ? t.aiTotal(totalPoints) : ""}
             </b>
             <div className="ai-row">
               <button type="button" className="btn ghost" onClick={copyResult}>
-                {copied ? "تنسخ ✓" : "نسخ"}
+                {copied ? t.copied : t.copy}
               </button>
               <button type="button" className="btn ghost" onClick={downloadResult}>
-                تحميل .txt
+                {t.downloadTxt}
               </button>
             </div>
           </div>
@@ -216,7 +215,7 @@ export default function LessonToControle({ specialties }: { specialties: string[
 
           {result && result.keyPoints.length > 0 && (
             <>
-              <h3 className="ai-h3">النقاط المهمة في الدرس</h3>
+              <h3 className="ai-h3">{t.keyPoints}</h3>
               <ul className="ai-keypoints">
                 {result.keyPoints.map((p, i) => <li key={i} dir="auto">{p}</li>)}
               </ul>
@@ -225,18 +224,18 @@ export default function LessonToControle({ specialties }: { specialties: string[
 
           {result && (
             <>
-              <h3 className="ai-h3">الأسئلة</h3>
+              <h3 className="ai-h3">{t.questions}</h3>
               <ol className="ai-questions">
                 {result.questions.map((q, i) => (
                   <li key={i}>
                     <div className="ai-q-head">
                       <span dir="auto">{q.question}</span>
                       <span className="badge corr">{q.points} pts</span>
-                      <span className="badge">{q.type === "pratique" ? "تطبيقي" : "نظري"}</span>
+                      <span className="badge">{q.type === "pratique" ? t.practical : t.theoretical}</span>
                     </div>
                     {showCorrection && q.correction && (
                       <div className="ai-correction" dir="auto">
-                        <b>التصحيح:</b> {q.correction}
+                        <b>{t.correction}:</b> {q.correction}
                       </div>
                     )}
                   </li>
@@ -247,7 +246,7 @@ export default function LessonToControle({ specialties }: { specialties: string[
                 className="btn"
                 onClick={() => setShowCorrection((v) => !v)}
               >
-                {showCorrection ? "خبي التصحيح" : "بيّن التصحيح"}
+                {showCorrection ? t.hideCorrection : t.showCorrection}
               </button>
             </>
           )}

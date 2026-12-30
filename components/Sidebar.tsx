@@ -3,28 +3,43 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useExams } from "./ExamProvider";
+import { useLang, type Dict, type Lang } from "./i18n";
 
-const ITEMS = [
-  { href: "/", label: "الرئيسية", icon: "🏠" },
-  { href: "/examens", label: "الامتحانات", icon: "📚" },
-  { href: "/ai-controle", label: "حوّل الدرس إلى Contrôle", icon: "🤖" },
-  { href: "/favoris", label: "المفضلة", icon: "⭐" },
-  { href: "/envoyer", label: "إرسال امتحان", icon: "📤" },
-  { href: "/notifications", label: "التنبيهات", icon: "🔔" },
-  { href: "/admin", label: "لوحة التحكم", icon: "🛠️" },
-] as const;
+const ITEMS: { href: string; labelKey: keyof Dict; icon: string }[] = [
+  { href: "/", labelKey: "navHome", icon: "🏠" },
+  { href: "/examens", labelKey: "navExams", icon: "📚" },
+  { href: "/ai-controle", labelKey: "navAi", icon: "🤖" },
+  { href: "/favoris", labelKey: "navFavorites", icon: "⭐" },
+  { href: "/envoyer", labelKey: "navSubmit", icon: "📤" },
+  { href: "/notifications", labelKey: "navNotifications", icon: "🔔" },
+  { href: "/admin", labelKey: "navAdmin", icon: "🛠️" },
+];
 
 export default function Sidebar() {
   const pathname = usePathname();
   const { favorites, suggestions } = useExams();
+  const { lang, setLang, t } = useLang();
 
   return (
     <aside className="sidebar">
       <Link href="/" className="sidebar-logo">
         <span dir="ltr">Examini</span>
-        <small>امتحاناتي — بني ملال-خنيفرة</small>
+        <small>{t.brandSub}</small>
       </Link>
-      <nav className="sidebar-nav" aria-label="أقسام الموقع">
+      <div className="lang-switch" role="group" aria-label={t.langLabel}>
+        {(["ar", "fr"] as Lang[]).map((l) => (
+          <button
+            key={l}
+            type="button"
+            className={`lang-btn ${lang === l ? "active" : ""}`}
+            aria-pressed={lang === l}
+            onClick={() => setLang(l)}
+          >
+            {l === "ar" ? "العربية" : "Français"}
+          </button>
+        ))}
+      </div>
+      <nav className="sidebar-nav" aria-label={t.navLabel}>
         {ITEMS.map((item) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           const badge =
@@ -34,13 +49,13 @@ export default function Sidebar() {
           return (
             <Link key={item.href} href={item.href} className={`sidebar-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}>
               <span className="sidebar-icon" aria-hidden>{item.icon}</span>
-              <span>{item.label}</span>
+              <span>{t[item.labelKey] as string}</span>
               {badge !== null && <span className="sidebar-badge">{badge}</span>}
             </Link>
           );
         })}
       </nav>
-      <p className="sidebar-foot">فروض · EFM · EFF<br />الجامعة · OFPPT/ISTA · CMC · ENSA</p>
+      <p className="sidebar-foot">Contrôle · EFM · EFF<br />{t.sidebarFoot}</p>
     </aside>
   );
 }

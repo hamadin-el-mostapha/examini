@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { data, type Exam, type Suggestion } from "./exam-data";
+import { useLang } from "./i18n";
 
 type Filters = {
   q: string; inst: string; spec: string; year: string; type: string;
@@ -38,6 +39,7 @@ function readJSON<T>(key: string, fallback: T): T {
 }
 
 export default function ExamProvider({ children }: { children: React.ReactNode }) {
+  const { t } = useLang();
   const [published, setPublished] = useState<Exam[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
@@ -109,12 +111,12 @@ export default function ExamProvider({ children }: { children: React.ReactNode }
           <div className="viewer" onClick={(ev) => ev.stopPropagation()}>
             <div className="viewer-head">
               <b dir="auto">{viewer.title}</b>
-              <button type="button" className="viewer-close" onClick={() => setViewer(null)} aria-label="إغلاق">✕</button>
+              <button type="button" className="viewer-close" onClick={() => setViewer(null)} aria-label={t.close}>✕</button>
             </div>
             <iframe src={viewer.sourceUrl} title={viewer.title} className="viewer-frame" />
             <p className="viewer-note">
-              إلا ما بانش الامتحان هنا (بعض المصادر كتمنع العرض داخل المواقع)، فتحو مباشرة من المصدر:
-              {" "}<a href={viewer.sourceUrl} target="_blank" rel="noopener noreferrer">فتح / تحميل من {viewer.sourceName}</a>
+              {t.viewerNote}
+              {" "}<a href={viewer.sourceUrl} target="_blank" rel="noopener noreferrer">{t.viewerOpen(viewer.sourceName)}</a>
             </p>
           </div>
         </div>
