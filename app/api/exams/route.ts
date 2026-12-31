@@ -11,8 +11,8 @@ export async function GET() {
     const ids = new Set(data.exams.map((e) => e.id));
     const exams = [...published.filter((e) => !ids.has(e.id)), ...data.exams];
     return NextResponse.json({ exams, publishedCount: published.length, storage: storageMode() });
-  } catch {
-    return NextResponse.json({ exams: data.exams, publishedCount: 0, storage: "seed-fallback" });
+  } catch (e) {
+    return NextResponse.json({ exams: data.exams, publishedCount: 0, storage: "seed-fallback", debug: e instanceof Error ? e.message : "unknown" });
   }
 }
 
