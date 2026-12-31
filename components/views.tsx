@@ -3,18 +3,26 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { data, TYPE_TABS, examMatchesInstitution, examMatchesSpecialty } from "./exam-data";
+import {
+  data, TYPE_TABS, examMatchesInstitution, examMatchesSpecialty,
+  examMatchesQuery, searchExams, specialtyPath, sortByNewest, examCreatedTime,
+} from "./exam-data";
 import { useLang, typeLabel, typeTabLabel, institutionName, institutionDesc, cmcLevel } from "./i18n";
 import { useExams } from "./ExamProvider";
 import ExamCard from "./ExamCard";
+import { ClockIcon, CheckIcon } from "./icons";
 
 /* ---------- الرئيسية ---------- */
 export function HomeView() {
   const { lang, t } = useLang();
   const router = useRouter();
-  const { allExams, filters, setFilters } = useExams();
+  const { allExams, filters, setFilters, setViewer } = useExams();
+  const [heroFocused, setHeroFocused] = useState(false);
   const countFor = (name: string) => allExams.filter((e) => examMatchesInstitution(e, name)).length;
-  const specCount = (s: string) => allExams.filter((e) => e.specialty === s).length;
+  const specCount = (s: string) => allExams.filter((e) => e.specialty === s || e.cmcSpecialty === s).length;
+  const heroSuggestions = filters.q.trim()
+    ? searchExams(allExams, filters.q).slice(0, 5)
+    : [];
   const cmcTypeCount = (spec: string, type: string) =>
     allExams.filter((e) => examMatchesInstitution(e, "CMC") && e.cmcSpecialty === spec && e.type === type).length;
 
@@ -33,9 +41,36 @@ export function HomeView() {
               placeholder={t.heroPlaceholder}
               value={filters.q}
               onChange={(e) => setFilters({ q: e.target.value })}
+              onFocus={() => setHeroFocused(true)}
+              onBlur={() => setTimeout(() => setHeroFocused(false), 150)}
               aria-label={t.heroSearchLabel}
             />
             <button type="submit">{t.search}</button>
+            {heroFocused && filters.q.trim() && (
+              <div className="hero-suggestions">
+                {heroSuggestions.length === 0 ? (
+                  <p className="hero-suggestion-empty">
+                    {lang === "ar" ? "ما لقينا حتى امتحان مطابق لهاد البحث." : "Aucun examen ne correspond à cette recherche."}
+                  </p>
+                ) : (
+                  heroSuggestions.map((e) => (
+                    <button
+                      key={e.id}
+                      type="button"
+                      className="hero-suggestion"
+                      onMouseDown={(ev) => ev.preventDefault()}
+                      onClick={() => setViewer(e)}
+                    >
+                      <span className={`badge type type-${e.type}`}>{typeLabel(e.type, t)}</span>
+                      <span className="hero-suggestion-title" dir="auto">{e.title}</span>
+                      <span className="hero-suggestion-meta" dir="auto">
+                        {e.specialty}{e.module ? ` · ${e.module}` : ""}{e.year ? ` · ${e.year}` : ""}
+                      </span>
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
           </form>
           <div className="stats">
             <div className="stat"><b>{allExams.length}</b><small>{t.statExams}</small></div>
@@ -70,13 +105,9 @@ export function HomeView() {
           <p className="sub">{t.vocationalSub}</p>
           <div className="spec-list">
             {data.specialties.map((s) => (
-              <button
-                key={s}
-                className={`spec ${filters.spec === s ? "active" : ""}`}
-                onClick={() => { setFilters({ spec: s }); router.push("/examens"); }}
-              >
+              <Link key={s} href={specialtyPath(s)} className="spec">
                 <span dir="auto">{s}</span> <span className="n">({specCount(s)})</span>
-              </button>
+              </Link>
             ))}
           </div>
         </section>
@@ -86,11 +117,7 @@ export function HomeView() {
           <p className="sub">{t.cmcSub}</p>
           <div className="cmc-grid">
             {data.cmcSpecialties.map((s) => (
-              <button
-                key={s.name}
-                className="cmc-card"
-                onClick={() => { setFilters({ inst: "CMC", spec: s.name }); router.push("/examens"); }}
-              >
+              <Link key={s.name} href={specialtyPath(s.name)} className="cmc-card">
                 <span className="cmc-name" dir="auto">{s.name}</span>
                 <span className="badge">{cmcLevel(s.level, lang)}</span>
                 <span className="cmc-counts">
@@ -98,7 +125,7 @@ export function HomeView() {
                   <span>EFM <b>{cmcTypeCount(s.name, "efm")}</b></span>
                   <span>EFF <b>{cmcTypeCount(s.name, "eff")}</b></span>
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         </section>
@@ -133,18 +160,15 @@ export function ExamsView() {
     [allExams]
   );
 
-  const matchesOtherFilters = (e: (typeof allExams)[number]) => {
-    const hay = `${e.title} ${e.specialty} ${e.institution} ${e.variant} ${e.year ?? ""} ${e.type} ${e.module ?? ""} ${typeLabel(e.type, t)}`.toLowerCase();
-    return (
-      hay.includes(q.trim().toLowerCase()) &&
-      examMatchesInstitution(e, inst) &&
-      examMatchesSpecialty(e, spec) &&
-      (year === "الكل" || String(e.year) === year) &&
-      (moduleFilter === "الكل" || (e.module ?? "") === moduleFilter) &&
-      (level === "الكل" || String(e.level ?? "") === level) &&
-      (!onlyCorr || e.hasCorrection)
-    );
-  };
+  const matchesOtherFilters = (e: (typeof allExams)[number]) => (
+    examMatchesQuery(e, q) &&
+    examMatchesInstitution(e, inst) &&
+    examMatchesSpecialty(e, spec) &&
+    (year === "الكل" || String(e.year) === year) &&
+    (moduleFilter === "الكل" || (e.module ?? "") === moduleFilter) &&
+    (level === "الكل" || String(e.level ?? "") === level) &&
+    (!onlyCorr || e.hasCorrection || !!e.correctionUrl)
+  );
   const typeTabs = TYPE_TABS.filter(
     (t) => t.id !== "concours" || allExams.some((e) => e.type === "concours")
   );
@@ -235,9 +259,15 @@ export function ExamsView() {
 
 /* ---------- المفضلة ---------- */
 export function FavorisView() {
-  const { t } = useLang();
-  const { allExams, favorites } = useExams();
-  const favExams = allExams.filter((e) => favorites.includes(e.id));
+  const { lang, t } = useLang();
+  const { allExams, favorites, recent, clearRecent } = useExams();
+  const favExams = favorites
+    .map((id) => allExams.find((e) => e.id === id))
+    .filter((e): e is (typeof allExams)[number] => !!e);
+  const recentExams = recent
+    .map((id) => allExams.find((e) => e.id === id))
+    .filter((e): e is (typeof allExams)[number] => !!e)
+    .slice(0, 10);
   return (
     <div className="wrap">
       <section className="block">
@@ -254,6 +284,34 @@ export function FavorisView() {
               {favExams.map((e) => <ExamCard key={e.id} exam={e} />)}
             </div>
           </>
+        )}
+      </section>
+      <section className="block">
+        <div className="section-head-row">
+          <h2 className="title">
+            <ClockIcon size={20} /> {lang === "ar" ? "آخر ما شفتي" : "Consultés récemment"}
+          </h2>
+          {recentExams.length > 0 && (
+            <button type="button" className="btn ghost small-btn" onClick={clearRecent}>
+              {lang === "ar" ? "مسح السجل" : "Effacer l'historique"}
+            </button>
+          )}
+        </div>
+        <p className="sub">
+          {lang === "ar"
+            ? "آخر 10 امتحانات فتحتي، محفوظة في هاد الجهاز باش ترجع ليها بسرعة."
+            : "Les 10 derniers examens ouverts, conservés sur cet appareil pour y revenir vite."}
+        </p>
+        {recentExams.length === 0 ? (
+          <div className="empty">
+            {lang === "ar"
+              ? "ما شفتي حتى امتحان باقي. ملي تفتح واحد غادي يبان ليك هنا."
+              : "Vous n'avez encore ouvert aucun examen. Il apparaîtra ici dès la première consultation."}
+          </div>
+        ) : (
+          <div className="cards">
+            {recentExams.map((e) => <ExamCard key={e.id} exam={e} />)}
+          </div>
         )}
       </section>
     </div>
@@ -336,8 +394,8 @@ export function EnvoyerView() {
 
 /* ---------- التنبيهات ---------- */
 export function NotificationsView() {
-  const { t } = useLang();
-  const { allExams, setViewer } = useExams();
+  const { lang, t } = useLang();
+  const { allExams, setViewer, newExams, newCount, isFirstVisit, markNotificationsSeen } = useExams();
   const [notifySpec, setNotifySpec] = useState("");
   const [notifyMsg, setNotifyMsg] = useState("");
 
@@ -345,8 +403,23 @@ export function NotificationsView() {
     try { setNotifySpec(localStorage.getItem("exam-notify-specialty") ?? ""); } catch { /* ignore */ }
   }, []);
 
+  /* أحدث الامتحانات حسب تاريخ الإضافة؛ أول زيارة: آخر 5 بلا وسم "جديد" */
+  const newest = sortByNewest(allExams).slice(0, isFirstVisit ? 5 : 20);
+  const newIds = new Set(newExams.map((e) => e.id));
+  const formatDate = (e: (typeof allExams)[number]) => {
+    const time = examCreatedTime(e);
+    if (!time) return e.year ? String(e.year) : "";
+    try {
+      return new Intl.DateTimeFormat(lang === "ar" ? "ar-MA" : "fr-FR", {
+        day: "numeric", month: "short", year: "numeric",
+      }).format(new Date(time));
+    } catch {
+      return new Date(time).toISOString().slice(0, 10);
+    }
+  };
+
   const newestInSpec = notifySpec
-    ? allExams.filter((e) => e.specialty === notifySpec).sort((a, b) => (b.year ?? 0) - (a.year ?? 0)).slice(0, 5)
+    ? sortByNewest(allExams.filter((e) => e.specialty === notifySpec || e.cmcSpecialty === notifySpec)).slice(0, 5)
     : [];
 
   async function enableNotify() {
@@ -368,6 +441,55 @@ export function NotificationsView() {
       <section className="block">
         <h2 className="title">{t.notificationsTitle}</h2>
         <p className="sub">{t.notificationsSub}</p>
+
+        <div className="section-head-row">
+          <h3 className="notif-subtitle">
+            {isFirstVisit
+              ? (lang === "ar" ? "آخر الامتحانات المضافة" : "Derniers examens ajoutés")
+              : newCount > 0
+                ? (lang === "ar" ? `امتحانات جديدة منذ آخر زيارة (${newCount})` : `Nouveaux examens depuis votre dernière visite (${newCount})`)
+                : (lang === "ar" ? "أحدث الامتحانات" : "Examens les plus récents")}
+          </h3>
+          {(newCount > 0 || isFirstVisit) && (
+            <button type="button" className="btn ghost small-btn" onClick={markNotificationsSeen}>
+              <CheckIcon size={16} />
+              {lang === "ar" ? "تعليم الكل كمقروء" : "Tout marquer comme lu"}
+            </button>
+          )}
+        </div>
+        {!isFirstVisit && newCount === 0 && (
+          <p className="notif-none">
+            {lang === "ar"
+              ? "ما كاين حتى امتحان جديد منذ آخر زيارة ديالك."
+              : "Aucun nouvel examen depuis votre dernière visite."}
+          </p>
+        )}
+        {newest.length === 0 ? (
+          <div className="empty">{t.notifyEmpty}</div>
+        ) : (
+          <ul className="newest-list notif-list">
+            {newest.map((e) => (
+              <li key={e.id} className={newIds.has(e.id) ? "is-new" : ""}>
+                <button type="button" onClick={() => setViewer(e)}>
+                  <span dir="auto">{e.title}</span>
+                  {newIds.has(e.id) && (
+                    <span className="badge new-badge">{lang === "ar" ? "جديد" : "Nouveau"}</span>
+                  )}
+                </button>
+                <span dir="auto">
+                  {typeLabel(e.type, t)} · {e.specialty}
+                  {formatDate(e) ? ` · ${formatDate(e)}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="block">
+        <h3 className="notif-subtitle">
+          {lang === "ar" ? "تنبيهات شعبتك" : "Alertes pour votre filière"}
+        </h3>
         <div className="notify-row">
           <select value={notifySpec} onChange={(e) => setNotifySpec(e.target.value)} aria-label={t.notifySpecialtyLabel}>
             <option value="">{t.chooseSpecialty}</option>

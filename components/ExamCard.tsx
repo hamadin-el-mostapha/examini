@@ -1,19 +1,22 @@
 "use client";
 
-import { type Exam } from "./exam-data";
-import { useExams } from "./ExamProvider";
+import { postExamStat, type Exam } from "./exam-data";
+import { useExams, ShareButtons } from "./ExamProvider";
 import { useLang, typeLabel, institutionNameByValue, sessionLabel } from "./i18n";
+import { StarIcon, EyeIcon, ExternalIcon } from "./icons";
 
 export default function ExamCard({ exam: e }: { exam: Exam }) {
-  const { favorites, toggleFav, setViewer } = useExams();
+  const { favorites, toggleFav, setViewer, newExams } = useExams();
   const { lang, t } = useLang();
   const fav = favorites.includes(e.id);
+  const isNew = newExams.some((n) => n.id === e.id);
   return (
     <article className="card">
       <div className="badges">
-        <span className="badge type">{typeLabel(e.type, t)}</span>
+        <span className={`badge type type-${e.type}`}>{typeLabel(e.type, t)}</span>
+        {isNew && <span className="badge new-badge">{lang === "ar" ? "جديد" : "Nouveau"}</span>}
         {e.variant && <span className="badge">{e.variant}</span>}
-        {e.hasCorrection && <span className="badge corr">{t.withCorrection}</span>}
+        {(e.hasCorrection || e.correctionUrl) && <span className="badge corr">{t.withCorrection}</span>}
         {e.module && <span className="badge" dir="ltr">{e.module}</span>}
         {e.level ? <span className="badge">{e.level === 1 ? t.level1 : t.level2}</span> : null}
       </div>
@@ -23,8 +26,19 @@ export default function ExamCard({ exam: e }: { exam: Exam }) {
         {(e.session || e.year) && <> · {sessionLabel(e.session, lang)} {e.year ?? ""}</>}
       </div>
       <div className="actions">
-        <button type="button" className="btn" onClick={() => setViewer(e)}>{t.view}</button>
-        <a className="btn ghost" href={e.sourceUrl} target="_blank" rel="noopener noreferrer">{t.openDownload}</a>
+        <button type="button" className="btn" onClick={() => setViewer(e)}><EyeIcon size={17} />{t.view}</button>
+        {e.pdfUrl && (
+          <a
+            className="btn ghost"
+            href={e.pdfUrl}
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => postExamStat(e.id, "download")}
+          >
+            <ExternalIcon size={16} />{t.downloadPdf}
+          </a>
+        )}
         <button
           type="button"
           className={`fav-btn ${fav ? "active" : ""}`}
@@ -32,8 +46,9 @@ export default function ExamCard({ exam: e }: { exam: Exam }) {
           aria-pressed={fav}
           onClick={() => toggleFav(e.id)}
         >
-          {fav ? "★" : "☆"}
+          <StarIcon size={21} filled={fav} />
         </button>
+        <ShareButtons exam={e} compact />
         <span className="src">{t.source}: {e.sourceName}</span>
       </div>
     </article>
