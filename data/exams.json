@@ -19,7 +19,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/ofppt-dd-web-eff-2025-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "hasCorrection": false,
@@ -40,7 +42,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/ofppt-dd-web-eff-2024-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "hasCorrection": true,
@@ -61,7 +65,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "https://ofppt.info/download/eff-ddoam-v1-corrige/?tmstv=1796389305",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "hasCorrection": false,
@@ -82,7 +88,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Gestion des Entreprises"
+      "cmcSpecialty": "Gestion des Entreprises",
+      "pdfUrl": "/pdfs/ofppt-gestion-commerce-eff-2026-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "hasCorrection": true,
@@ -103,7 +111,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Gestion des Entreprises"
+      "cmcSpecialty": "Gestion des Entreprises",
+      "pdfUrl": "/pdfs/ofppt-gestion-compta-eff-2026-v2.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "hasCorrection": false,
@@ -119,7 +129,9 @@
       "variant": "V2",
       "year": 2026,
       "module": "",
-      "level": 2
+      "level": 2,
+      "pdfUrl": "/pdfs/ofppt-ge-ear-eff-2026-v2.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "hasCorrection": false,
@@ -135,7 +147,9 @@
       "variant": "V1",
       "year": 2026,
       "module": "",
-      "level": 2
+      "level": 2,
+      "pdfUrl": "/pdfs/ofppt-ge-esa-eff-2026-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "hasCorrection": false,
@@ -151,7 +165,9 @@
       "variant": "V21",
       "year": null,
       "module": "",
-      "level": 2
+      "level": 2,
+      "pdfUrl": "/pdfs/ofppt-reseaux-eff-v21.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "ofppt-dd-efm-m104-2022-2023-v1",
@@ -172,7 +188,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/ofppt-dd-efm-m104-2022-2023-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "ofppt-dd-web-eff-2025-v2",
@@ -193,11 +211,13 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/ofppt-dd-web-eff-2025-v2.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "ofppt-infra-controle-m101-1",
-      "title": "Contrôle Infrastructure Digitale — M101 Métier et Formation",
+      "title": "Contrôle Infrastructure Digitale — M101 Métier et formation en infrastructure digitale",
       "institution": "OFPPT / ISTA",
       "specialty": "Infrastructure Digitale",
       "year": null,
@@ -214,7 +234,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Infrastructure Digitale"
+      "cmcSpecialty": "Infrastructure Digitale",
+      "embedUrl": "https://www.scribd.com/embeds/837458142/content",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m105-2025-v1",
@@ -235,7 +257,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/efm-m105-2025-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m105-2025-v2",
@@ -256,7 +280,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/efm-m105-2025-v2.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m105-2023",
@@ -277,7 +303,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/efm-m105-2023.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m107-2022",
@@ -298,7 +326,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/efm-m107-2022.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m202-2026-v1",
@@ -319,7 +349,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "pdfUrl": "/pdfs/efm-m202-2026-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m204-2023-fes",
@@ -340,7 +372,8 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m204-2023-marrakech",
@@ -361,7 +394,8 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m205-2024-sud",
@@ -382,7 +416,8 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m205-2025-souss",
@@ -403,7 +438,8 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m302-2027",
@@ -424,7 +460,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Gestion des Entreprises"
+      "cmcSpecialty": "Gestion des Entreprises",
+      "pdfUrl": "/pdfs/efm-m302-2027.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "efm-m302-2025-v1",
@@ -445,7 +483,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Gestion des Entreprises"
+      "cmcSpecialty": "Gestion des Entreprises",
+      "pdfUrl": "/pdfs/efm-m302-2025-v1.pdf",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "controle-m203-2026",
@@ -466,13 +506,14 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "controle-egtsa206-2023",
-      "title": "Contrôle Développement Digital — EGTSA206 Culture numérique",
+      "title": "Contrôle Développement Digital — EGTSA206 Culture et techniques avancées du numérique",
       "institution": "OFPPT / ISTA",
-      "specialty": "Développement Digital — Applications Mobiles",
+      "specialty": "Développement Digital",
       "year": 2023,
       "session": "2022/2023",
       "variant": "Contrôle n°1",
@@ -487,7 +528,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "embedUrl": "https://www.scribd.com/embeds/817342726/content",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "controle-m202-2023",
@@ -508,7 +551,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "embedUrl": "https://www.scribd.com/embeds/779451548/content",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "controle-m103-2024",
@@ -529,7 +574,9 @@
         "OFPPT / ISTA",
         "CMC"
       ],
-      "cmcSpecialty": "Développement Digital"
+      "cmcSpecialty": "Développement Digital",
+      "embedUrl": "https://www.scribd.com/embeds/746579894/content",
+      "createdAt": "2026-12-29T00:00:00.000Z"
     }
   ],
   "institutions": [
