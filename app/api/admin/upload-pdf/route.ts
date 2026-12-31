@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     method: "POST",
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }),
       "Content-Type": "application/pdf",
       "x-upsert": "false",
     },
