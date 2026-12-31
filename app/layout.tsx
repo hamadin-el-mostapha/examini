@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Tajawal } from "next/font/google";
+import { Cairo } from "next/font/google";
 import "./globals.css";
 import ExamProvider from "@/components/ExamProvider";
 import LangProvider from "@/components/i18n";
 import Sidebar from "@/components/Sidebar";
 import Footer from "@/components/Footer";
 
-const tajawal = Tajawal({ subsets: ["arabic", "latin"], weight: ["400", "500", "700", "800"], variable: "--font-tajawal", display: "swap" });
+const cairo = Cairo({ subsets: ["arabic", "latin"], weight: ["400", "500", "700", "800"], variable: "--font-cairo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://examini-psi.vercel.app"),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={tajawal.variable}>
+    <html lang="ar" dir="rtl" className={cairo.variable}>
       <body>
         <LangProvider>
           <ExamProvider>
