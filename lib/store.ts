@@ -36,7 +36,9 @@ async function supabase(table: string, init: RequestInit = {}, query = "") {
     ...init,
     headers: {
       apikey: process.env.SUPABASE_SERVICE_ROLE_KEY!,
-      Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+      ...(process.env.SUPABASE_SERVICE_ROLE_KEY!.startsWith("sb_")
+        ? {}
+        : { Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}` }),
       "Content-Type": "application/json",
       Prefer: "return=representation",
       ...(init.headers ?? {}),

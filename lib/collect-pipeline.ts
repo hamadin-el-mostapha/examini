@@ -78,7 +78,7 @@ async function uploadToSupabase(pdf: Buffer, fileName: string): Promise<string> 
     method: "POST",
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...(key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` }),
       "Content-Type": "application/pdf",
       "x-upsert": "false",
     },
