@@ -47,6 +47,19 @@ npm run dev
 - `PATCH /api/submissions/:id` — `{action:"approve"|"reject"}` (أدمين)
 - `POST /api/admin/login` — `{password}` مقابل `ADMIN_PASSWORD`، كوكي httpOnly موقعة HMAC
   (السر: `ADMIN_SECRET` أو كلمة السر) · `POST /api/admin/logout`
+- `GET /api/stats` — `{stats:{[examId]:{views,downloads}}}` ·
+  `POST /api/stats` `{examId, kind:"view"|"download"}` (نفس IP ما كيتحسبش
+  جوج مرات في 30 دقيقة؛ الـIP كتتخزن غير مهشّمة في الذاكرة)
+- `GET /api/calendar` — `{events:[...]}` مرتبة بالتاريخ (القادمة + آخر 30 يوم) ·
+  `POST /api/calendar` (أدمين) `{title, date:"YYYY-MM-DD", institution?, specialty?, type?, note?}` ·
+  `DELETE /api/calendar?id=...` (أدمين). البذرة `data/calendar.json` خاوية —
+  التواريخ كيدخلها الأدمين فقط، ما كاينة حتى تاريخ مخترع.
+- `POST /api/quiz` `{topic?, examTitle?, lessonText?, lang?:"ar"|"fr", count?}`
+  — QCM بـAI: `{questions:[{q, options[4], answerIndex, explanation}]}`،
+  `count` بين 3 و10 (الافتراضي 5)، حد 5 طلبات/ساعة/IP، و503 برسالة
+  «مشغولة» إلا ما كانش مفتاح AI ولا الخدمة واقفة.
+- الامتحانات عندهم `createdAt` (ISO) و`correctionUrl` اختياري (رابط التصحيح)؛
+  النشر/القبول كيحط `createdAt` ديال دابا إلا ما تعطاش.
 - التخزين `lib/store.ts`: إلا تضبطو `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`
   كيتستعمل Supabase REST، وإلا ملف محلي `data/store.json` (للتطوير فقط —
   نظام ملفات Vercel مؤقت، Supabase ضروري في الإنتاج).
@@ -64,10 +77,27 @@ create table submissions (
   payload jsonb not null,
   created_at timestamptz default now()
 );
+-- إحصائيات المشاهدة/التحميل: id = examId, payload = {"views":n,"downloads":n}
+create table exam_stats (
+  id text primary key,
+  payload jsonb not null default '{"views":0,"downloads":0}',
+  created_at timestamptz default now()
+);
+-- أحداث التقويم: payload = {id,title,institution,specialty,type,date,note?}
+create table calendar_events (
+  id text primary key,
+  payload jsonb not null,
+  created_at timestamptz default now()
+);
 -- RLS مفعّل بلا سياسات عمومية: الوصول غير بـ service role من السيرفر
 alter table exams enable row level security;
 alter table submissions enable row level security;
+alter table exam_stats enable row level security;
+alter table calendar_events enable row level security;
 ```
+إلا ما تصايبوش `exam_stats` و`calendar_events` بعد، الإحصائيات والتقويم
+كيخدمو بذاكرة مؤقتة (كيتصفّرو ملي السيرفر يعاود يبدا) بلا ما يطيح الموقع —
+صايب الجداول باش يبقاو محفوظين في الإنتاج.
 
 ### متغيرات البيئة
 `ADMIN_PASSWORD` (إجباري للأدمين) · `ADMIN_SECRET` (اختياري) ·
