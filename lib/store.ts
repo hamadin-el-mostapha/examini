@@ -35,7 +35,7 @@ async function readBlob(): Promise<StoreShape> {
   const blob = (data.blobs ?? []).find((b: { pathname: string }) => b.pathname === BLOB_NAME);
   if (!blob) return empty();
   const token = process.env.BLOB_READ_WRITE_TOKEN || "";
-  const storeId = process.env.BLOB_STORE_ID || token.split("_")[3] || "";
+  const storeId = (process.env.BLOB_STORE_ID || token.split("_")[3] || "").replace(/^store_/, "");
   const privateUrl = storeId
     ? `https://${storeId}.private.blob.vercel-storage.com/${BLOB_NAME}`
     : blob.url;

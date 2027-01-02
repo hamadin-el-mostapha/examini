@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "خاص تسجيل دخول الأدمين" }, { status: 401 });
   }
   const token = process.env.BLOB_READ_WRITE_TOKEN || "";
-  const storeId = process.env.BLOB_STORE_ID || token.split("_")[3] || "";
+  const storeId = (process.env.BLOB_STORE_ID || token.split("_")[3] || "").replace(/^store_/, "");
   if (!token || !storeId) {
     return NextResponse.json({ error: "Vercel Blob ما مهيأش" }, { status: 501 });
   }
