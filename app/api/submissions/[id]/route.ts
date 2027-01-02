@@ -35,7 +35,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       sourceName: sub.sourceName || "اقتراح طالب", region: "بني ملال-خنيفرة",
       module: sub.module ?? "", level: 0,
       // PDF assemblé par le collecteur admin (déjà dans Vercel Blob)
-      pdfUrl: sub.pdfUrl && /^https?:\/\//.test(sub.pdfUrl) ? sub.pdfUrl : undefined,
+      pdfUrl: sub.pdfUrl && /^(https?:\/\/|\/api\/pdf\?)/.test(sub.pdfUrl) ? sub.pdfUrl : undefined,
     };
     await addExam(exam);
   }

@@ -30,13 +30,14 @@ export async function uploadPdfToBlob(
       "x-content-type": "application/pdf",
       "x-add-random-suffix": "0",
       "x-allow-overwrite": "0",
+      "x-vercel-blob-access": "private",
     },
     body: new Uint8Array(pdf),
   });
   if (!res.ok) {
     throw new Error(`فشل الرفع إلى Vercel Blob (${res.status}).`);
   }
-  const data = (await res.json().catch(() => ({}))) as { url?: string };
-  if (!data.url) throw new Error("Vercel Blob ما رجعش رابط الملف.");
-  return data.url;
+  const data = (await res.json().catch(() => ({}))) as { url?: string; pathname?: string };
+  const savedPath = data.pathname || pathname;
+  return `/api/pdf?path=${encodeURIComponent(savedPath)}`;
 }
