@@ -39,7 +39,7 @@ async function readBlob(): Promise<StoreShape> {
   const privateUrl = storeId
     ? `https://${storeId}.private.blob.vercel-storage.com/${BLOB_NAME}`
     : blob.url;
-  const res = await fetch(`${privateUrl}?t=${Date.now()}`, {
+  const res = await fetch(`${privateUrl}?cache=0&t=${Date.now()}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
   });

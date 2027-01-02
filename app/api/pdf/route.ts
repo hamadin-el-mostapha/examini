@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
   if (!token || !storeId) {
     return NextResponse.json({ error: "Vercel Blob ما مهيأش" }, { status: 501 });
   }
-  const res = await fetch(`https://${storeId}.private.blob.vercel-storage.com/${pathname}`, {
+  const res = await fetch(`https://${storeId}.private.blob.vercel-storage.com/${pathname}?cache=0`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
   });
