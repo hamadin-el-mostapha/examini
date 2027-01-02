@@ -302,6 +302,7 @@ export default function AdminPage() {
     <main className="wrap" style={{ paddingTop: 32, paddingBottom: 48 }}>
       <h1 className="title">{t.adminTitle}</h1>
       <p className="sub">{t.adminSub}</p>
+      <p><a className="btn ghost" href="/api/admin/backup">{lang === "ar" ? "تحميل نسخة احتياطية" : "Télécharger la sauvegarde"}</a></p>
       {msg && <p className="ok">{msg}</p>}
 
       <h2 className="title" style={{ fontSize: 20, marginTop: 24 }}>{t.searchTitle}</h2>
