@@ -47,6 +47,7 @@ async function writeBlob(store: StoreShape) {
       "x-content-type": "application/json",
       "x-add-random-suffix": "0",
       "x-allow-overwrite": "1",
+      "x-vercel-blob-access": "private",
     },
     body: JSON.stringify(store),
   });
