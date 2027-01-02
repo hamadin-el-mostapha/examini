@@ -34,7 +34,15 @@ async function readBlob(): Promise<StoreShape> {
   const data = await list.json();
   const blob = (data.blobs ?? []).find((b: { pathname: string }) => b.pathname === BLOB_NAME);
   if (!blob) return empty();
-  const res = await fetch(`${blob.url}?t=${Date.now()}`, { cache: "no-store" });
+  const token = process.env.BLOB_READ_WRITE_TOKEN || "";
+  const storeId = process.env.BLOB_STORE_ID || token.split("_")[3] || "";
+  const privateUrl = storeId
+    ? `https://${storeId}.private.blob.vercel-storage.com/${BLOB_NAME}`
+    : blob.url;
+  const res = await fetch(`${privateUrl}?t=${Date.now()}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  });
   if (!res.ok) throw new Error(`Blob read: ${res.status}`);
   return norm(await res.json());
 }
