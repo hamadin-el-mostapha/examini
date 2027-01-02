@@ -5,7 +5,7 @@ import {
   CollectorError, MAX_PAGES, matchSpecialty, safeFetch, searchWadifaPapers,
   typeFromText, wadifaIdFromUrl, type WadifaCandidate,
 } from "@/lib/collector";
-import { assertSupabaseConfigured, collectToPending } from "@/lib/collect-pipeline";
+import { assertBlobStorageConfigured, collectToPending } from "@/lib/collect-pipeline";
 import { listPublishedExams, listSubmissions } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export const maxDuration = 60;
    - Wadifa Info: official MCP search_exam_papers, dedupe against seed +
      published + pending/rejected submissions (sourceUrl / Wadifa id / title),
      then each new candidate (max 5/run) goes through the same pipeline as
-     the manual flow -> PDF in Supabase Storage -> PENDING queue.
+     the manual flow -> PDF in Vercel Blob -> PENDING queue.
    - Med Learning (medlearning.ma): exam PDFs live in an account-gated
      "Coffre" and public pages expose no direct PDF/page images, so batch
      collection is not possible without bypassing protections — reported as
@@ -105,7 +105,7 @@ export async function POST(req: Request) {
   const query = queryParts.join(" ");
 
   try {
-    if (!dryRun) assertSupabaseConfigured();
+    if (!dryRun) assertBlobStorageConfigured();
 
     const [medLearning, keys] = await Promise.all([medLearningStatus(), existingKeys()]);
 

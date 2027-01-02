@@ -11,7 +11,7 @@ export const maxDuration = 60;
    POST { url, dryRun?, metadata? }
    - dryRun: extract + classify only; returns image count/URLs and suggested
      metadata for admin review. Nothing is uploaded or saved.
-   - otherwise: full pipeline (lib/collect-pipeline) -> PDF in Supabase
+   - otherwise: full pipeline (lib/collect-pipeline) -> PDF in Vercel Blob
      Storage bucket "exams" + PENDING submission awaiting approval. */
 
 const TYPES = ["controle", "efm", "eff", "concours"];

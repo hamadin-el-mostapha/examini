@@ -34,7 +34,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       sourceUrl: sub.url,
       sourceName: sub.sourceName || "اقتراح طالب", region: "بني ملال-خنيفرة",
       module: sub.module ?? "", level: 0,
-      // PDF assemblé par le collecteur admin (déjà dans Supabase Storage)
+      // PDF assemblé par le collecteur admin (déjà dans Vercel Blob)
       pdfUrl: sub.pdfUrl && /^https?:\/\//.test(sub.pdfUrl) ? sub.pdfUrl : undefined,
     };
     await addExam(exam);
