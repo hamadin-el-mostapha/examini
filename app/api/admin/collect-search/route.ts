@@ -95,6 +95,7 @@ export async function POST(req: Request) {
   const type = ["controle", "efm", "eff", "concours"].includes(String(body.type)) ? String(body.type) : "";
   const limit = Math.min(MAX_BATCH, Math.max(1, Math.round(Number(body.limit) || MAX_BATCH)));
   const dryRun = body.dryRun === true;
+  const allSpecialties = body.allSpecialties === true;
 
   // Wadifa papers are OFPPT papers; CMC shares the same specialties, so the
   // search stays OFPPT-based and the chosen institution is applied as an
@@ -142,7 +143,25 @@ export async function POST(req: Request) {
       candidates.push(item);
     }
 
-    const batch = candidates.slice(0, limit);
+    let batch = candidates.slice(0, limit);
+    if (allSpecialties) {
+      const shuffled = [...candidates].sort(() => Math.random() - 0.5);
+      const bySpecialty = new Map<string, WadifaCandidate[]>();
+      for (const c of shuffled) {
+        const key = matchSpecialty(`${c.specialty} ${c.title}`) || c.specialty || c.title;
+        bySpecialty.set(key, [...(bySpecialty.get(key) ?? []), c]);
+      }
+      batch = [];
+      while (batch.length < limit) {
+        let progressed = false;
+        for (const list of bySpecialty.values()) {
+          const next = list.shift();
+          if (next) { batch.push(next); progressed = true; }
+          if (batch.length >= limit) break;
+        }
+        if (!progressed) break;
+      }
+    }
     const sources = [
       {
         source: "Wadifa Info",

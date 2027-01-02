@@ -36,7 +36,7 @@ export default function AdminPage() {
     pages: number; source: string; classification: string; directPdf: boolean;
   }>(null);
   const [searchForm, setSearchForm] = useState({
-    institution: "OFPPT / ISTA", specialty: "", type: "all", limit: "5",
+    institution: "OFPPT / ISTA", specialty: "", specialtyMode: "all", type: "all", limit: "5",
   });
   const [stats, setStats] = useState<Record<string, ExamStat>>({});
   const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>([]);
@@ -240,7 +240,7 @@ export default function AdminPage() {
       const r = await fetch("/api/admin/collect-search", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          institution: searchForm.institution, specialty: searchForm.specialty,
+          institution: searchForm.institution, specialty: searchForm.specialtyMode === "all" ? "" : searchForm.specialty, allSpecialties: searchForm.specialtyMode === "all",
           type: searchForm.type === "all" ? "" : searchForm.type,
           limit: Number(searchForm.limit) || 5, dryRun,
         }),
@@ -314,13 +314,22 @@ export default function AdminPage() {
           </select>
         </label>
         <label>{t.specialtyAdmin}
-          <input dir="auto" list="search-specialties" value={searchForm.specialty}
-            onChange={(e) => setSearchForm({ ...searchForm, specialty: e.target.value })}
-            placeholder="Développement Digital…" />
-          <datalist id="search-specialties">
-            {[...data.specialties, ...data.cmcSpecialties.map((c) => c.name)].map((s) => <option key={s} value={s} />)}
-          </datalist>
+          <select value={searchForm.specialtyMode}
+            onChange={(e) => setSearchForm({ ...searchForm, specialtyMode: e.target.value })}>
+            <option value="all">{lang === "ar" ? "جميع الشعب (عشوائي)" : "Toutes les filières (aléatoire)"}</option>
+            <option value="one">{lang === "ar" ? "شعبة واحدة" : "Une seule filière"}</option>
+          </select>
         </label>
+        {searchForm.specialtyMode === "one" && (
+          <label>{t.specialtyAdmin}
+            <input dir="auto" list="search-specialties" value={searchForm.specialty}
+              onChange={(e) => setSearchForm({ ...searchForm, specialty: e.target.value })}
+              placeholder="Développement Digital…" />
+            <datalist id="search-specialties">
+              {[...data.specialties, ...data.cmcSpecialties.map((c) => c.name)].map((s) => <option key={s} value={s} />)}
+            </datalist>
+          </label>
+        )}
         <label>{t.type}
           <select value={searchForm.type} onChange={(e) => setSearchForm({ ...searchForm, type: e.target.value })}>
             <option value="all">{t.searchAll}</option>
